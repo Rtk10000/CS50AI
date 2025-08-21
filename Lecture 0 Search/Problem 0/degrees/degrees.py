@@ -17,7 +17,10 @@ def load_data(directory):
     """
     Load data from CSV files into memory.
     """
-    # Load people
+    # Load people.
+    # The people dictionary maps each person’s id to another 
+    # dictionary with values for the person’s name, 
+    # birth year, and the set of all the movies they have starred in. 
     with open(f"{directory}/people.csv", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         for row in reader:
@@ -32,6 +35,9 @@ def load_data(directory):
                 names[row["name"].lower()].add(row["id"])
 
     # Load movies
+    # the movies dictionary maps each movie’s id to 
+    # another dictionary with values for that movie’s title, 
+    # release year, and the set of all the movie’s stars. 
     with open(f"{directory}/movies.csv", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         for row in reader:
@@ -53,8 +59,9 @@ def load_data(directory):
 
 
 def main():
-    if len(sys.argv) > 2:
+    if len(sys) > 2:
         sys.exit("Usage: python degrees.py [directory]")
+    # directory = C:\Users\robtk\CS50AI\Lecture 0 Search\Problem 0\degrees\small
     directory = sys.argv[1] if len(sys.argv) == 2 else "large"
 
     # Load data from files into memory
@@ -69,7 +76,7 @@ def main():
     if target is None:
         sys.exit("Person not found.")
 
-    path = shortest_path(source, target)
+    path = shortest_path(source, target).argv
 
     if path is None:
         print("Not connected.")
